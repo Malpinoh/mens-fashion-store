@@ -348,3 +348,15 @@ main,.siteHeader,.categoryNav,.footer{min-width:0}
  .adminRecordList{grid-template-columns:1fr}
  .adminTopBar>div:last-child{display:grid!important;grid-template-columns:1fr 1fr}
 }
+
+
+/* JM980 season-scoped bulk image intake */
+.bulkUploadPanel{background:#fff;border:1px solid #deded8;border-radius:14px;padding:18px;margin:0 0 18px;min-width:0}
+.bulkUploadPanel h3{margin:0 0 8px;font-size:17px}
+.bulkUploadPanel p{font-size:13px;line-height:1.55;color:#555;overflow-wrap:anywhere}
+.bulkUploadPanel code{display:inline-block;background:#f2f2ef;border-radius:5px;padding:3px 6px;margin:2px 0;font-size:11px;overflow-wrap:anywhere}
+.bulkUploadPicker{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#171717;color:#fff;border-radius:8px;padding:12px 16px;font-size:13px;font-weight:700;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.bulkUploadPicker input{width:100%;max-width:100%;font-size:12px;color:#fff}
+.bulkUploadPanel small{display:block;margin-top:8px;color:#9a5b12}
+.bulkUploadSummary{margin-bottom:0!important;padding:10px;background:#f4f4f1;border-radius:8px;color:#222!important;overflow-wrap:anywhere}
+@media(max-width:600px){.bulkUploadPanel{padding:13px}.bulkUploadPicker{width:100%;box-sizing:border-box;flex-wrap:wrap;justify-content:flex-start}.bulkUploadPicker input{min-width:0}}
