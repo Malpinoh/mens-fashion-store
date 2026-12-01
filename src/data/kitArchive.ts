@@ -10,9 +10,9 @@ export type KitArchiveRecord = {
   shirtSponsor: string | null;
   frontImage: string | null;
   backImage: string | null;
-  frontImageStatus: "pending";
-  backImageStatus: "pending";
-  imageRightsStatus: "not-cleared";
+  frontImageStatus: "pending" | "published";
+  backImageStatus: "pending" | "published";
+  imageRightsStatus: "not-cleared" | "reference-only" | "cleared";
 };
 
 // This is a catalogue index, not a claim that every kit or image is available.
