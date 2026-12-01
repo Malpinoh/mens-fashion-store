@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties, FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { supabase } from "./lib/supabase";
 
 type ArchiveRecord={
@@ -23,8 +23,8 @@ function AdminLogin(){
 }
 
 export function AdminApp(){
- const navigate=useNavigate(); const[session,setSession]=useState<any>(null); const[authorized,setAuthorized]=useState(false); const[loading,setLoading]=useState(true); const[records,setRecords]=useState<ArchiveRecord[]>([]); const[query,setQuery]=useState(""); const[season,setSeason]=useState("All seasons"); const[club,setClub]=useState("All clubs"); const[kitType,setKitType]=useState("All kit types"); const[selectedId,setSelectedId]=useState(""); const[message,setMessage]=useState(""); const[error,setError]=useState("");
- useEffect(()=>{let alive=true;(async()=>{const{data:{session}}=await supabase.auth.getSession();if(!alive)return;if(!session){navigate("/admin/login",{replace:true});return;}setSession(session);const{data:profile,error}=await supabase.from("admin_profiles").select("user_id,role").eq("user_id",session.user.id).maybeSingle();if(error||!profile){await supabase.auth.signOut();navigate("/admin/login",{replace:true});return;}setAuthorized(true);const{data,error:rowsError}=await supabase.from("kit_archive").select("*").order("season",{ascending:false}).order("club").order("kit_type");if(rowsError){setError(rowsError.message);}else setRecords((rows||[]) as ArchiveRecord[]);setLoading(false);})();return()=>{alive=false}},[navigate]);
+ const navigate=useNavigate(); const location=useLocation(); const[session,setSession]=useState<any>(null); const[authorized,setAuthorized]=useState(false); const[loading,setLoading]=useState(true); const[records,setRecords]=useState<ArchiveRecord[]>([]); const[query,setQuery]=useState(""); const[season,setSeason]=useState("All seasons"); const[club,setClub]=useState("All clubs"); const[kitType,setKitType]=useState("All kit types"); const[selectedId,setSelectedId]=useState(""); const[message,setMessage]=useState(""); const[error,setError]=useState("");
+ useEffect(()=>{let alive=true;(async()=>{const{data:{session}}=await supabase.auth.getSession();if(!alive)return;if(!session){setLoading(false);if(location.pathname!=="/admin/login")navigate("/admin/login",{replace:true});return;}setSession(session);const{data:profile,error}=await supabase.from("admin_profiles").select("user_id,role").eq("user_id",session.user.id).maybeSingle();if(error||!profile){await supabase.auth.signOut();navigate("/admin/login",{replace:true});return;}setAuthorized(true);const{data,error:rowsError}=await supabase.from("kit_archive").select("*").order("season",{ascending:false}).order("club").order("kit_type");if(rowsError){setError(rowsError.message);}else setRecords((rows||[]) as ArchiveRecord[]);setLoading(false);})();return()=>{alive=false}},[navigate,location.pathname]);
  const filtered=useMemo(()=>records.filter(r=>(season==="All seasons"||r.season===season)&&(club==="All clubs"||r.club===club)&&(kitType==="All kit types"||r.kit_type===kitType)&&(`${r.club} ${r.season} ${r.kit_type}`.toLowerCase().includes(query.toLowerCase()))),[records,season,club,kitType,query]);
  const selected=records.find(r=>r.id===selectedId)||filtered[0];
  useEffect(()=>{if(!selectedId&&filtered[0])setSelectedId(filtered[0].id)},[filtered,selectedId]);
