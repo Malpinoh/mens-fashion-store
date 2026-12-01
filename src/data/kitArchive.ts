@@ -3,7 +3,7 @@ export type KitArchiveRecord = {
   id: string;
   club: string;
   league: string;
-  season: "2025/26";
+  season: string;
   kitType: KitType;
   manufacturer: string | null;
   manufacturerSource: string | null;
@@ -13,32 +13,31 @@ export type KitArchiveRecord = {
   frontImageStatus: "pending" | "published";
   backImageStatus: "pending" | "published";
   imageRightsStatus: "not-cleared" | "reference-only" | "cleared";
+  sourcePage: string;
+  storeProductId: string | null;
 };
 
-// This is a catalogue index, not a claim that every kit or image is available.
-// Front-image references are populated where the current catalogue already has a source image. These are reference-only until JM980 clears reuse rights.
-const clubRows: Array<[string, string, string | null, string | null]> = [
-  ["Arsenal FC", "Premier League", "adidas", "https://www.footballkitarchive.com/adidas-kits-2025-26-b28/"],
-  ["Manchester United", "Premier League", "adidas", "https://www.footballkitarchive.com/adidas-kits-2025-26-b28/"],
-  ["Chelsea FC", "Premier League", "Nike", "https://www.footballkitarchive.com/nike-kits-2025-26-b726/"],
-  ["Liverpool FC", "Premier League", "adidas", "https://www.footballkitarchive.com/adidas-kits-2025-26-b28/"],
-  ["Manchester City", "Premier League", "Puma", "https://www.footballkitarchive.com/puma-kits-2025-26-b846/"],
-  ["Tottenham Hotspur", "Premier League", "Nike", "https://www.footballkitarchive.com/nike-kits-2025-26-b726/"],
-  ["Aston Villa", "Premier League", "adidas", "https://www.footballkitarchive.com/adidas-kits-2025-26-b28/"],
-  ["FC Barcelona", "La Liga", "Nike", "https://www.footballkitarchive.com/nike-kits-2025-26-b726/"],
-  ["Real Madrid", "La Liga", "adidas", "https://www.footballkitarchive.com/adidas-kits-2025-26-b28/"],
-  ["Atlético de Madrid", "La Liga", null, null],
-  ["Juventus FC", "Serie A", "adidas", "https://www.footballkitarchive.com/adidas-kits-2025-26-b28/"],
-  ["Inter Milan", "Serie A", "Nike", "https://www.footballkitarchive.com/nike-kits-2025-26-b726/"],
-  ["AC Milan", "Serie A", "Puma", "https://www.footballkitarchive.com/puma-kits-2025-26-b846/"],
-  ["SSC Napoli", "Serie A", "EA7", "https://jerseysarchive.com/seasons/2025"],
-  ["AS Roma", "Serie A", "adidas", "https://www.footballkitarchive.com/adidas-kits-2025-26-b28/"],
-  ["FC Bayern München", "Bundesliga", "adidas", "https://www.footballkitarchive.com/adidas-kits-2025-26-b28/"],
-  ["Borussia Dortmund", "Bundesliga", "Puma", "https://www.footballkitarchive.com/puma-kits-2025-26-b846/"],
-  ["Bayer 04 Leverkusen", "Bundesliga", null, null],
-  ["Paris Saint-Germain", "Ligue 1", "Nike", "https://www.footballkitarchive.com/nike-kits-2025-26-b726/"]
+const clubRows: Array<[string, string, string]> = [
+  ["Arsenal FC", "Premier League", "https://afc-archive.com/kits"],
+  ["Manchester United", "Premier League", "https://www.footballkitarchive.com/manchester-united-kits-t26/"],
+  ["Chelsea FC", "Premier League", "https://www.footballkitarchive.com/chelsea-fc-kits-t15/"],
+  ["Liverpool FC", "Premier League", "https://www.footballkitarchive.com/liverpool-fc-kits-t12/"],
+  ["Manchester City", "Premier League", "https://www.footballkitarchive.com/manchester-city-kits-t7/"],
+  ["Tottenham Hotspur", "Premier League", "https://www.footballkitarchive.com/tottenham-hotspur-kits-t22/"],
+  ["Aston Villa", "Premier League", "https://www.footballkitarchive.com/aston-villa-kits/"],
+  ["FC Barcelona", "La Liga", "https://www.footballkitarchive.com/fc-barcelona-kits-t6/"],
+  ["Real Madrid", "La Liga", "https://www.footballkitarchive.com/real-madrid-kits-t16/"],
+  ["Atlético de Madrid", "La Liga", "https://www.footballkitarchive.com/atletico-madrid-kits-t27/"],
+  ["Juventus FC", "Serie A", "https://www.footballkitarchive.com/juventus-fc-kits-t21/"],
+  ["Inter Milan", "Serie A", "https://www.footballkitarchive.com/inter-milan-kits-t41/"],
+  ["AC Milan", "Serie A", "https://www.footballkitarchive.com/ac-milan-kits-t39/"],
+  ["SSC Napoli", "Serie A", "https://www.footylogos.com/kits/napoli-history"],
+  ["AS Roma", "Serie A", "https://www.footballkitarchive.com/as-roma-kits-t30/"],
+  ["FC Bayern München", "Bundesliga", "https://www.footballkitarchive.com/bayern-munich-kits-t3/"],
+  ["Borussia Dortmund", "Bundesliga", "https://www.footballkitarchive.com/borussia-dortmund-kits-t4/"],
+  ["Bayer 04 Leverkusen", "Bundesliga", "https://www.footballkitarchive.com/bayer-04-leverkusen-kits/"],
+  ["Paris Saint-Germain", "Ligue 1", "https://www.footballkitarchive.com/paris-saint-germain-kits-t32/"]
 ];
-
 
 const homeFrontImageByClub: Record<string, string> = {
   "Arsenal FC": "https://derbisport.shop/cdn/shop/files/IMG_7603.jpeg?v=1747643475",
@@ -59,23 +58,64 @@ const homeFrontImageByClub: Record<string, string> = {
   "FC Bayern München": "https://www.unisportsoccer.com/cdn/shop/files/3sWRxlnd_RED.png?v=1767970184&width=1500",
   "Borussia Dortmund": "https://cdn02.plentymarkets.com/n09lkatk5k0k/item/images/16492/full/Puma-BVB-Borussia-Dortmund-Home-Trikot-25-26-Herren-16492_1.jpg",
   "Bayer 04 Leverkusen": "https://www.classicfootballshirts.co.uk/pub/media/catalog/product/1/9/198686059884-1_quwynytdwot6pyvg.jpg",
-  "Paris Saint-Germain": "https://stefanssoccer.com/cdn/shop/files/AURORA_HJ4593-411_PHSFH001-2000_clipped_rev_1.png?v=1759957073",
+  "Paris Saint-Germain": "https://stefanssoccer.com/cdn/shop/files/AURORA_HJ4593-411_PHSFH001-2000_clipped_rev_1.png?v=1759957073"
 };
 
-export const season2025KitArchive: KitArchiveRecord[] = clubRows.flatMap(([club, league, manufacturer, manufacturerSource]) =>
-  (["Home", "Away", "Third", "Goalkeeper"] as const).map((kitType) => ({
-    id: club.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-2025-26-" + kitType.toLowerCase(),
+const manufacturerByClub: Record<string, string | null> = {
+  "Arsenal FC": "adidas",
+  "Manchester United": "adidas",
+  "Chelsea FC": "Nike",
+  "Liverpool FC": "adidas",
+  "Manchester City": "Puma",
+  "Tottenham Hotspur": "Nike",
+  "Aston Villa": "adidas",
+  "FC Barcelona": "Nike",
+  "Real Madrid": "adidas",
+  "Atlético de Madrid": null,
+  "Juventus FC": "adidas",
+  "Inter Milan": "Nike",
+  "AC Milan": "Puma",
+  "SSC Napoli": "EA7",
+  "AS Roma": "adidas",
+  "FC Bayern München": "adidas",
+  "Borussia Dortmund": "Puma",
+  "Bayer 04 Leverkusen": null,
+  "Paris Saint-Germain": "Nike"
+};
+export const archiveSeasonOptions = ["1998/99","1999/00","2000/01","2001/02","2002/03","2003/04","2004/05","2005/06","2006/07","2007/08","2008/09","2009/10","2010/11","2011/12","2012/13","2013/14","2014/15","2015/16","2016/17","2017/18","2018/19","2019/20","2020/21","2021/22","2022/23","2023/24","2024/25","2025/26","2026/27"];
+export const archiveKitTypes: KitType[] = ["Home", "Away", "Third", "Goalkeeper"];
+
+const slug = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+const createRecord = (club: string, league: string, sourcePage: string, season: string, kitType: KitType): KitArchiveRecord => {
+  const isCurrentHome = season === "2025/26" && kitType === "Home";
+  const frontImage = isCurrentHome ? homeFrontImageByClub[club] ?? null : null;
+  return {
+    id: `${slug(club)}-${season.replace("/", "-")}-${kitType.toLowerCase()}`,
     club,
     league,
-    season: "2025/26" as const,
+    season,
     kitType,
-    manufacturer,
-    manufacturerSource,
+    manufacturer: isCurrentHome ? manufacturerByClub[club] ?? null : null,
+    manufacturerSource: isCurrentHome ? sourcePage : null,
     shirtSponsor: null,
-    frontImage: kitType === "Home" ? homeFrontImageByClub[club] ?? null : null,
+    frontImage,
     backImage: null,
-    frontImageStatus: kitType === "Home" && homeFrontImageByClub[club] ? "published" as const : "pending" as const,
-    backImageStatus: "pending" as const,
-    imageRightsStatus: kitType === "Home" && homeFrontImageByClub[club] ? "reference-only" as const : "not-cleared" as const
-  }))
+    frontImageStatus: frontImage ? "published" : "pending",
+    backImageStatus: "pending",
+    imageRightsStatus: frontImage ? "reference-only" : "not-cleared",
+    sourcePage,
+    storeProductId: isCurrentHome ? `${slug(club)}-home` : null
+  };
+};
+
+export const archiveClubCount = clubRows.length;
+export const archiveRecordCount = archiveSeasonOptions.length * archiveClubCount * archiveKitTypes.length;
+
+export const kitArchive: KitArchiveRecord[] = archiveSeasonOptions.flatMap(season =>
+  clubRows.flatMap(([club, league, sourcePage]) =>
+    archiveKitTypes.map(kitType => createRecord(club, league, sourcePage, season, kitType))
+  )
 );
+
+export const season2025KitArchive = kitArchive.filter(record => record.season === "2025/26");
