@@ -274,3 +274,77 @@ main,.siteHeader,.categoryNav,.footer{min-width:0}
 @media(max-width:900px){.archiveFilters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.archiveControlPanel{padding:14px;margin:18px 0}.archiveControlTop{align-items:flex-start}.archiveControlTop h2{font-size:19px}.archiveFilters{grid-template-columns:1fr 1fr;gap:9px}.archiveFilters .archiveSearch{grid-column:1/-1}.archiveQuickRow{align-items:flex-start;flex-direction:column;gap:8px}.archiveQuickRow>span{flex:auto}.archiveResultsBar{align-items:flex-start;flex-direction:column}.archiveResultsBar>span{font-size:9px}.archiveClubSummary{padding:13px}.archiveClubAccordion>.archiveKitGrid{padding:9px}}
 @media(max-width:380px){.archiveFilters{grid-template-columns:1fr}.archiveFilters .archiveSearch{grid-column:auto}}
+
+
+/* JM980 responsive admin and catalogue management */
+.adminPageRoot{padding:clamp(14px,3vw,32px) clamp(12px,3vw,24px)!important;overflow-x:clip}
+.adminShellRoot{width:100%;min-width:0}
+.adminTopBar{flex-wrap:wrap}
+.adminTopBar>div:first-child{min-width:0;flex:1 1 320px}
+.adminTopBar h1{font-size:clamp(25px,4vw,38px);line-height:1.08;overflow-wrap:anywhere}
+.adminTopBar>div:last-child{flex-wrap:wrap}
+.adminTabs{flex-wrap:wrap}
+.adminToolbar{min-width:0}
+.adminToolbar input,.adminToolbar select{width:100%;min-width:0;max-width:100%;height:44px;padding:0 12px;border:1px solid #d8d8d4;border-radius:8px;background:#fff;font-size:13px}
+.adminWorkspace{min-width:0}
+.adminRecordList,.adminEditor{min-width:0;max-width:100%}
+.adminEditor{overflow-wrap:anywhere}
+.adminFormGrid{min-width:0}
+.adminFormGrid .fieldLabel{min-width:0}
+.adminFormGrid input,.adminFormGrid select{width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:12px;border:1px solid #d8d8d4;border-radius:7px;font-size:13px}
+.adminUploadGrid{min-width:0}
+.adminUploadGrid>label{min-width:0;overflow-wrap:anywhere}
+.adminUploadGrid input[type=file]{width:100%;max-width:100%;font-size:12px}
+.adminActionRow{flex-wrap:wrap}
+.adminLoginForm{grid-template-columns:1fr!important}
+.productManagerLayout{min-width:0}
+.productManagerList,.productManagerEditor{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.productManagerFields{min-width:0}
+.productManagerFields>label{min-width:0}
+.productManagerFields input,.productManagerFields select,.productManagerFields textarea{width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:12px;border:1px solid #d8d8d4;border-radius:7px;font:inherit;font-size:13px}
+.productManagerUploads{min-width:0}
+.productManagerUploads>label{min-width:0;overflow:hidden}
+.productManagerUploads input[type=file]{width:100%;max-width:100%;font-size:12px}
+@media(max-width:900px){
+ .adminToolbar{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .adminWorkspace{grid-template-columns:minmax(0,1fr)!important}
+ .adminRecordList{max-height:38vh!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .adminRecordList>button{margin:0!important;min-width:0}
+ .adminRecordList>p{grid-column:1/-1}
+ .adminEditor{padding:18px!important}
+ .productManagerLayout{grid-template-columns:minmax(0,1fr)!important}
+ .productManagerList{max-height:38vh!important}
+}
+@media(max-width:600px){
+ .adminPageRoot{padding:12px!important}
+ .adminTopBar{gap:12px!important;margin-bottom:16px!important}
+ .adminTopBar>div:last-child{width:100%}
+ .adminTopBar>div:last-child .button{flex:1}
+ .adminTabs{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
+ .adminTabs .button{width:100%;padding:12px 8px;font-size:11px}
+ .adminToolbar{grid-template-columns:1fr 1fr!important;gap:8px!important}
+ .adminToolbar input{grid-column:1/-1}
+ .adminRecordList{grid-template-columns:1fr 1fr;padding:8px!important;max-height:34vh!important}
+ .adminRecordList>button{padding:9px!important;font-size:11px}
+ .adminRecordList>button strong{font-size:11px;overflow-wrap:anywhere}
+ .adminRecordList>button span,.adminRecordList>button small{font-size:9px}
+ .adminEditor{padding:13px!important}
+ .adminFormGrid{grid-template-columns:1fr!important;gap:8px!important}
+ .adminFormGrid .fieldLabel{margin:8px 0!important}
+ .adminUploadGrid{grid-template-columns:1fr!important;gap:9px!important}
+ .adminUploadGrid>label{padding:12px!important}
+ .adminActionRow .button{flex:1 1 100%;width:100%}
+ .productManagerFields{grid-template-columns:1fr!important;gap:8px!important}
+ .productManagerFields>label{grid-column:1/-1!important}
+ .productManagerUploads{grid-template-columns:1fr!important}
+ .productManagerEditor{padding:14px!important}
+ .productManagerList{padding:12px!important;max-height:35vh!important}
+ .productManagerList h2{font-size:16px}
+ .adminPageRoot .fieldLabel{font-size:12px}
+}
+@media(max-width:360px){
+ .adminToolbar{grid-template-columns:1fr!important}
+ .adminToolbar input{grid-column:auto}
+ .adminRecordList{grid-template-columns:1fr}
+ .adminTopBar>div:last-child{display:grid!important;grid-template-columns:1fr 1fr}
+}
