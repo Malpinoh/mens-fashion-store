@@ -124,7 +124,7 @@ function Shop(){
  const quickSeasons=["2025/26","2024/25","2023/24","2022/23","2021/22","All seasons"];
  const resetFilters=()=>{setSearch("");setLeague("All leagues");setSeason("2025/26");setKitType("All kit types");};
  const kitTypes=["All kit types",...kitArchiveTypes];
- const teams=useMemo(()=>products.filter(p=>(p.team+" "+p.name).toLowerCase().includes(search.toLowerCase())&&(league==="All leagues"||leagueForTeam[p.team]===league)).map(p=>p.team),[search,league]);
+ const teams=useMemo(()=>Array.from(new Set(products.filter(p=>(p.team+" "+p.name).toLowerCase().includes(search.toLowerCase())&&(league==="All leagues"||leagueForTeam[p.team]===league)).map(p=>p.team))),[products,search,league]);
  const activeTypes=kitType==="All kit types"?[...kitArchiveTypes]:[kitType as typeof kitArchiveTypes[number]];
  const grouped=leagues.slice(1).map(name=>({name,teams:teams.filter(team=>leagueForTeam[team]===name)})).filter(group=>group.teams.length>0);
  const seasons=[...seasonOptions].reverse();
