@@ -49,3 +49,4 @@ grant select, insert, update, delete on public.orders to authenticated;
 revoke all on public.orders from anon;
 
 grant usage, select on sequence public.jm980_order_number_seq to service_role;
+grant all on table public.orders to service_role;
