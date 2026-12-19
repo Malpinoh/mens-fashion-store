@@ -183,9 +183,9 @@ async function createCustomOrderPreview(line:CartLine,orderKey:string,index:numb
   const blob=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve,"image/png"));
   if(!blob)return null;
   const path=`order-previews/${orderKey}/item-${index+1}.png`;
-  const{error}=await supabase.storage.from("jm980-jersey-images").upload(path,blob,{upsert:false,contentType:"image/png",cacheControl:"86400"});
+  const{error}=await supabase.storage.from("jm980-order-previews").upload(path,blob,{upsert:false,contentType:"image/png",cacheControl:"86400"});
   if(error)return null;
-  return supabase.storage.from("jm980-jersey-images").getPublicUrl(path).data.publicUrl;
+  return supabase.storage.from("jm980-order-previews").getPublicUrl(path).data.publicUrl;
  }catch{return null;}
 }
 
