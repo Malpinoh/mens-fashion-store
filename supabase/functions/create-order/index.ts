@@ -83,7 +83,7 @@ Deno.serve(async (req: Request) => {
         try {
           const preview = new URL(candidatePreview);
           const projectHost = new URL(supabaseUrl).host;
-          if (preview.host === projectHost && preview.pathname.includes("/storage/v1/object/public/jm980-jersey-images/order-previews/")) customPreviewUrl = candidatePreview;
+          if (preview.host === projectHost && preview.pathname.includes("/storage/v1/object/public/jm980-order-previews/order-previews/")) customPreviewUrl = candidatePreview;
         } catch { /* Ignore malformed preview URLs. */ }
       }
       savedItems.push({
