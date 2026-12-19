@@ -50,29 +50,6 @@ const fallbackProducts:Product[]=[
 {id:"leverkusen-home",name:"Bayer Leverkusen Home Football Jersey",team:"Bayer 04 Leverkusen",price:35000,image:"https://www.classicfootballshirts.co.uk/pub/media/catalog/product/1/9/198686059884-1_quwynytdwot6pyvg.jpg",backImage:"https://www.sportsdirect.com/images/imgzoom/37/37748208_xxl_a1.jpg",description:"Bayer Leverkusen 2025/26 home-style football jersey for supporters and match days.",sizes:["S","M","L","XL"],stock:6},
 {id:"psg-home",name:"Paris Saint-Germain Home Football Jersey",team:"Paris Saint-Germain",price:35000,image:"https://stefanssoccer.com/cdn/shop/files/AURORA_HJ4593-411_PHSFH001-2000_clipped_rev_1.png?v=1759957073",backImage:"https://en-sa.sssports.com/dw/image/v2/BDVB_PRD/on/demandware.static/-/Sites-akeneo-master-catalog/default/dw30a3d4bf/sss/SSS2/N/K/H/J/4/SSS2_NKHJ4547_411_197861408820_2.jpg?sh=700&sm=fit&sw=700",description:"Paris Saint-Germain 2025/26 home-style football jersey for supporters and everyday wear.",sizes:["S","M","L","XL","XXL"],stock:10},];
 const money=(n:number)=>new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:0}).format(n);
-const archiveReferenceByTeam:Record<string,string>={
- "Arsenal FC":"https://afc-archive.com/kits",
- "Manchester United":"https://www.footballkitarchive.com/manchester-united-kits-t26/",
- "Chelsea FC":"https://www.footballkitarchive.com/chelsea-fc-kits-t15/",
- "Liverpool FC":"https://www.footballkitarchive.com/liverpool-fc-kits-t12/",
- "Manchester City":"https://www.footballkitarchive.com/manchester-city-kits-t7/",
- "Tottenham Hotspur":"https://www.footballkitarchive.com/tottenham-hotspur-kits-t22/",
- "Aston Villa":"https://www.footballkitarchive.com/aston-villa-kits/",
- "FC Barcelona":"https://www.footballkitarchive.com/fc-barcelona-kits-t6/",
- "Real Madrid":"https://www.footballkitarchive.com/real-madrid-kits-t16/",
- "Atlético de Madrid":"https://www.footballkitarchive.com/atletico-madrid-kits-t27/",
- "Juventus FC":"https://www.footballkitarchive.com/juventus-fc-kits-t21/",
- "Inter Milan":"https://www.footballkitarchive.com/inter-milan-kits-t41/",
- "AC Milan":"https://www.footballkitarchive.com/ac-milan-kits-t39/",
- "SSC Napoli":"https://www.footylogos.com/kits/napoli-history",
- "AS Roma":"https://www.footballkitarchive.com/as-roma-kits-t28/",
- "FC Bayern München":"https://www.footballkitarchive.com/bayern-munchen-kits-t18/",
- "Borussia Dortmund":"https://www.footballkitarchive.com/borussia-dortmund-kits-t25/",
- "Bayer 04 Leverkusen":"https://www.footballkitarchive.com/bayer-04-leverkusen-kits-t58/",
- "Paris Saint-Germain":"https://www.footballkitarchive.com/paris-saint-germain-kits-t8/"
-};
-const kitArchiveTypes=["Home","Away","Third","Goalkeeper"] as const;
-
 type Store={products:Product[];cart:CartLine[];add:(p:Product,s:string,customize?:boolean,customName?:string,customNumber?:string,customFont?:string,version?:"Fans Version"|"Player Version",leagueBadges?:number,deliveryLocation?:string)=>void;change:(i:number,n:number)=>void;remove:(i:number)=>void;clear:()=>void;count:number;subtotal:number;cartOpen:boolean;setCartOpen:(v:boolean)=>void};
 const C=createContext<Store|null>(null);
 const useStore=()=>{const v=useContext(C);if(!v)throw new Error("Store context missing");return v};
@@ -80,9 +57,9 @@ const useStore=()=>{const v=useContext(C);if(!v)throw new Error("Store context m
 function Icon({name,size=23}:{name:"search"|"user"|"bag"|"close"|"chevron"|"trash";size?:number}){const p={width:size,height:size,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.8,strokeLinecap:"round" as const,strokeLinejoin:"round" as const};if(name==="search")return <svg {...p}><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>;if(name==="user")return <svg {...p}><circle cx="12" cy="8" r="3"/><path d="M5.5 20c.7-3.2 3-5 6.5-5s5.8 1.8 6.5 5"/></svg>;if(name==="bag")return <svg {...p}><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>;if(name==="close")return <svg {...p}><path d="m6 6 12 12M18 6 6 18"/></svg>;if(name==="trash")return <svg {...p}><path d="M4 7h16M10 11v6M14 11v6M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>;return <svg {...p}><path d="m6 9 6 6 6-6"/></svg>}
 
 function Header(){const [open,setOpen]=useState(false);const{count,setCartOpen}=useStore();return <>
-<div className="announcement"><span>New season jerseys are coming. <b>Shop the collection</b> ✦</span><button>×</button></div>
+<div className="announcement"><span>New and Retro jerseys. <b>Shop the collection</b> ✦</span><button>×</button></div>
 <header className="siteHeader"><Link to="/" className="brand"><img src="/SAVE_20261116_153452.jpg" alt="JM980"/></Link><div className="headerActions"><button className="currency">🇳🇬 NGN <Icon name="chevron" size={13}/></button><Link to="/shop" className="headerIcon"><Icon name="search"/></Link><Link to="/checkout" className="headerIcon"><Icon name="user"/></Link><button className="headerIcon bagIcon" onClick={()=>setCartOpen(true)}><Icon name="bag"/>{count>0&&<span>{count}</span>}</button></div></header>
-<nav className="categoryNav"><div className="collectionWrap"><button className="browseButton" onClick={()=>setOpen(!open)}>Browse Collections <Icon name="chevron" size={18}/></button>{open&&<div className="collectionMenu">{["All jerseys","Premier League","La Liga","Serie A","Bundesliga","Ligue 1"].map(x=><Link key={x} to="/shop" onClick={()=>setOpen(false)}>{x}</Link>)}</div>}</div><div className="navLinks"><NavLink to="/" end>Home</NavLink><NavLink to="/shop">Shop & Archive</NavLink><a href="#about">About</a><a href="#contact">Contact</a></div></nav></>}
+<nav className="categoryNav"><div className="collectionWrap"><button className="browseButton" onClick={()=>setOpen(!open)}>Browse Collections <Icon name="chevron" size={18}/></button>{open&&<div className="collectionMenu">{["All jerseys","Premier League","La Liga","Serie A","Bundesliga","Ligue 1"].map(x=><Link key={x} to="/shop" onClick={()=>setOpen(false)}>{x}</Link>)}</div>}</div><div className="navLinks"><NavLink to="/" end>Home</NavLink><NavLink to="/shop">Shop Jerseys</NavLink><a href="#about">About</a><a href="#contact">Contact</a></div></nav></>}
 
 function CartDrawer(){const{cart,change,remove,clear,subtotal,cartOpen,setCartOpen}=useStore();if(!cartOpen)return null;return <div className="cartOverlay" onMouseDown={e=>{if(e.target===e.currentTarget)setCartOpen(false)}}><aside className="cartDrawer"><div className="cartHead"><h2>Your cart <span>({cart.reduce((n,x)=>n+x.quantity,0)} items)</span></h2><button onClick={()=>setCartOpen(false)}><Icon name="close"/></button></div><div className="drawerItems">{!cart.length?<div className="emptyDrawer"><p>Your cart is empty.</p><Link to="/shop" className="button primaryButton" onClick={()=>setCartOpen(false)}>Continue shopping</Link></div>:cart.map((x,i)=><div className="drawerItem" key={x.product.id+x.size}><img src={x.product.image} alt={x.product.name}/><div className="drawerProduct"><Link to={"/product/"+x.product.id} onClick={()=>setCartOpen(false)}>{x.product.name}</Link><span>Size: {x.size}</span><span>{x.version} · {x.customize?"Custom back: "+x.customName+" "+x.customNumber+" · "+x.customFont:"Plain back"} · Badges: {x.leagueBadges}</span><strong>{money(x.product.price+(x.customize?(x.product.customizationPrice||0):0)+(x.leagueBadges*(x.product.leagueBadgePrice||2000)))}</strong><div className="qty"><button onClick={()=>change(i,-1)}>−</button><span>{x.quantity}</span><button onClick={()=>change(i,1)}>+</button></div></div><button className="trash" onClick={()=>remove(i)}><Icon name="trash" size={19}/></button></div>)}</div><div className="drawerBottom"><div className="subtotal"><span>Subtotal:</span><strong>{money(subtotal)}</strong></div><Link className={"button checkoutButton "+(!cart.length?"disabled":"")} to={cart.length?"/checkout":"/shop"} onClick={()=>cart.length&&setCartOpen(false)}>Checkout</Link><div className="drawerLinks"><Link to="/shop" onClick={()=>setCartOpen(false)}>Continue shopping</Link>{cart.length>0&&<button onClick={clear}>Clear cart</button>}</div></div></aside></div>}
 
