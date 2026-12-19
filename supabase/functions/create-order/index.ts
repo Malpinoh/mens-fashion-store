@@ -48,7 +48,7 @@ Deno.serve(async (req: Request) => {
     }
     const admin = createClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
     const { data: products, error: productError } = await admin.from("store_products")
-      .select("id,name,team,price,image,back_image,back_image_verified,sizes,customization_price,league_badge_price,season,kit_type")
+      .select("id,name,team,category,price,image,back_image,back_image_verified,sizes,customization_price,league_badge_price")
       .in("id", ids).eq("active", true);
     if (productError) throw productError;
     const byId = new Map((products || []).map((product: any) => [product.id, product]));
@@ -87,7 +87,7 @@ Deno.serve(async (req: Request) => {
         } catch { /* Ignore malformed preview URLs. */ }
       }
       savedItems.push({
-        product_id: product.id, product_name: product.name, team: product.team, season: product.season, kit_type: product.kit_type,
+        product_id: product.id, product_name: product.name, team: product.team, category: product.category,
         product_image: product.image, back_image: product.back_image, size, quantity, version, customize,
         custom_name: customize ? customName : null, custom_number: customize ? customNumber : null,
         custom_font: customize ? customFont : null, custom_preview_url: customPreviewUrl,
