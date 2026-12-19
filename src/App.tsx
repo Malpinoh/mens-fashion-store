@@ -199,7 +199,7 @@ function Checkout(){
   const whatsappWindow=window.open("about:blank","_blank");
   try{
    const orderKey=crypto.randomUUID();
-   const items=[];
+   const items:Array<Record<string,any>>=[];
    for(let i=0;i<cart.length;i++){
     const line=cart[i];const customPreviewUrl=await createCustomOrderPreview(line,orderKey,i);
     items.push({product_id:line.product.id,size:line.size,quantity:line.quantity,version:line.version,customize:line.customize,custom_name:line.customName,custom_number:line.customNumber,custom_font:line.customFont,league_badges:line.leagueBadges,delivery_location:line.deliveryLocation,custom_preview_url:customPreviewUrl});
