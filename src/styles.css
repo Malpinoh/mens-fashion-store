@@ -360,3 +360,24 @@ main,.siteHeader,.categoryNav,.footer{min-width:0}
 .bulkUploadPanel small{display:block;margin-top:8px;color:#9a5b12}
 .bulkUploadSummary{margin-bottom:0!important;padding:10px;background:#f4f4f1;border-radius:8px;color:#222!important;overflow-wrap:anywhere}
 @media(max-width:600px){.bulkUploadPanel{padding:13px}.bulkUploadPicker{width:100%;box-sizing:border-box;flex-wrap:wrap;justify-content:flex-start}.bulkUploadPicker input{min-width:0}}
+
+
+/* JM980 admin product manager */
+.productManagerLayout{grid-template-columns:minmax(250px,340px) minmax(0,1fr)!important;gap:18px!important}
+.productManagerList,.productManagerEditor{min-width:0;box-shadow:0 8px 30px #11108}
+.productManagerList{max-height:calc(100vh - 150px)!important}
+.productManagerEditor{padding:clamp(16px,2.2vw,28px)!important}
+.productManagerEditor form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.productManagerEditor input:not([type=checkbox]):not([type=file]),.productManagerEditor select,.productManagerEditor textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid #d8d8d8;border-radius:8px;background:#fff;color:#151515;font:inherit;font-size:13px}
+.productManagerEditor input:focus,.productManagerEditor select:focus,.productManagerEditor textarea:focus{outline:2px solid #18b96855;border-color:#18b968}
+.productManagerFields{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.pmSectionTitle{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#555;border-bottom:1px solid #e8e8e8;padding:12px 0 9px;margin:10px 0 0}
+.pmFull{grid-column:1/-1}
+.pmUploadHelp{font-size:12px;line-height:1.6;color:#777;margin:0}
+.productManagerUploads>label{min-width:0;align-content:start;background:#fafaf8}
+.productManagerUploads input[type=file]{width:100%;font-size:12px}
+.productManagerUploads img{display:block;width:100%;height:190px;object-fit:contain;background:#f1f1ef;border-radius:8px;padding:8px}
+.productManagerList button:hover{border-color:#18b968!important;background:#f7fcf9!important}
+.productManagerEditor .primaryButton{border-radius:8px;min-height:44px}
+@media(max-width:900px){.productManagerLayout{grid-template-columns:minmax(0,1fr)!important}.productManagerList{max-height:420px!important}.productManagerEditor{width:100%}}
+@media(max-width:600px){.productManagerFields,.productManagerUploads{grid-template-columns:minmax(0,1fr)!important}.productManagerFields>label,.pmFull{grid-column:1/-1}.productManagerList,.productManagerEditor{padding:14px!important}.productManagerList h2,.productManagerEditor h2{font-size:19px}.productManagerUploads img{height:160px}}
