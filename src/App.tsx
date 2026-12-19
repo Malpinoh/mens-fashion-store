@@ -210,7 +210,7 @@ function Checkout(){
    const orderNumber=data.order.order_number;
    const lines=cart.map((x,i)=>{
     const unit=x.product.price+(x.customize?(x.product.customizationPrice||0):0)+(x.leagueBadges*(x.product.leagueBadgePrice||2000));
-    const images=[`Front photo: ${x.product.image}`,x.customize?`CUSTOMIZED BACK PREVIEW: ${data.order.items?.[i]?.custom_preview_url||x.product.backImage||"Preview link unavailable"}`:`Back photo: ${x.product.backImage||"Not supplied"}`];
+    const images=[`Front photo: ${x.product.image}`,x.customize?`CUSTOMIZED BACK PREVIEW: ${items[i]?.custom_preview_url||x.product.backImage||"Preview link unavailable"}`:`Back photo: ${x.product.backImage||"Not supplied"}`];
     return `- ${x.product.name} | Size: ${x.size} | Version: ${x.version} | ${x.customize?"CUSTOMIZED: "+x.customName+" #"+x.customNumber+" ("+x.customFont+")":"Plain"} | League badges: ${x.leagueBadges} | Delivery: ${x.deliveryLocation} | Qty: ${x.quantity} | ${money(unit*x.quantity)}\n${images.join("\n")}`;
    }).join("\n\n");
    const message=[`Hello JM980, I have placed order ${orderNumber} through your website.`,"","CUSTOMER DETAILS:",`Name: ${details.name}`,`Email: ${details.email}`,`Phone: ${details.phone}`,`Delivery address: ${details.address}`,"","ORDER DETAILS:",lines,"",`Order total: ${money(Number(data.order.total))}`,"Please confirm availability, delivery fee and payment arrangements. The order has already been saved in the JM980 order register."].join("\n");
