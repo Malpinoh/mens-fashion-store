@@ -4,7 +4,7 @@ import { Link, NavLink, Route, Routes, useNavigate, useParams } from "react-rout
 import { AdminApp } from "./AdminApp";
 import { supabase } from "./lib/supabase";
 
-type Product={id:string;name:string;price:number;image:string;backImage?:string;backImageVerified?:boolean;badge?:string;description:string;sizes:string[];stock:number;team:string;season?:string;kitType?:string;customizationPrice?:number;leagueBadgePrice?:number;};
+type Product={id:string;name:string;price:number;image:string;backImage?:string;backImageVerified?:boolean;badge?:string;description:string;sizes:string[];stock:number;team:string;category?:"New"|"Retro";customizationPrice?:number;leagueBadgePrice?:number;};
 const leagueForTeam:Record<string,string>={"Arsenal FC":"Premier League","Manchester United":"Premier League","Chelsea FC":"Premier League","Liverpool FC":"Premier League","Manchester City":"Premier League","Tottenham Hotspur":"Premier League","Aston Villa":"Premier League","FC Barcelona":"La Liga","Real Madrid":"La Liga","Atlético de Madrid":"La Liga","Juventus FC":"Serie A","Inter Milan":"Serie A","AC Milan":"Serie A","SSC Napoli":"Serie A","AS Roma":"Serie A","FC Bayern München":"Bundesliga","Borussia Dortmund":"Bundesliga","Bayer 04 Leverkusen":"Bundesliga","Paris Saint-Germain":"Ligue 1"};
 type CartLine={product:Product;size:string;quantity:number;customize:boolean;customName:string;customNumber:string;customFont:string;version:"Fans Version"|"Player Version";leagueBadges:number;deliveryLocation:string};
 type PrintStyle={font:string;color:string;shadow:string;letterSpacing:string;nameWeight:number;numberWeight:number};
